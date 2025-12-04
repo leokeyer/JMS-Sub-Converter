@@ -166,6 +166,9 @@ export async function GET(req: NextRequest) {
     }
 
     if (debug === 'ss-test') {
+      if (!url) {
+        return new Response('ss-test 需要提供 url 参数', { status: 400 })
+      }
       const fetched = await (await fetch(url)).text()
       const firstLine = fetched.trim().split(/\r?\n/)[0]
       const raw = firstLine.startsWith('ss://') ? firstLine : `ss://${firstLine}`
