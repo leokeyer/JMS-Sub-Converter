@@ -146,6 +146,7 @@ export function buildClashMetaYaml(nodes: NodeItem[], opts?: { usageLabel?: stri
 
   const usageLabel = opts?.usageLabel ? ` (${opts.usageLabel})` : ''
   const mainGroupName = `🚀 节点选择${usageLabel}`
+  const autoGroupName = 'AUTO'
   const config: any = {
     port: 7890,
     'socks-port': 7891,
@@ -155,9 +156,17 @@ export function buildClashMetaYaml(nodes: NodeItem[], opts?: { usageLabel?: stri
     proxies,
     'proxy-groups': [
       {
+        name: autoGroupName,
+        type: 'url-test',
+        url: 'http://www.gstatic.com/generate_204',
+        interval: 300,
+        tolerance: 100,
+        proxies: allNames
+      },
+      {
         name: mainGroupName,
         type: 'select',
-        proxies: ['♻️ 自动选择', 'DIRECT', ...allNames]
+        proxies: [autoGroupName, 'DIRECT', ...allNames]
       }
     ],
     rules: [
