@@ -1,0 +1,19 @@
+# Node & Next.js
+node_modules/
+.next/
+out/
+dist/
+coverage/
+.cache/
+
+# Env & local config
+.env.local
+.env.*
+.vercel/
+
+# OS & logs
+.DS_Store
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+
